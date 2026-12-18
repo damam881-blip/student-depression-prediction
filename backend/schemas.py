@@ -79,3 +79,6 @@ class StudentUpdate(BaseModel):
         default=None, min_length=2, max_length=80
     )
     academic_year: int | None = Field(default=None, ge=1, le=7)
+
+    class Config:
+        extra = "forbid"
