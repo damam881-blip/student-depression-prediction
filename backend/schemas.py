@@ -62,3 +62,20 @@ class ModelInfoResponse(BaseModel):
     mode: Literal["model", "demo"]
     model_name: str
     message: str
+
+class StudentCreate(BaseModel):
+    student_name: str = Field(min_length=2, max_length=80)
+    age: int = Field(ge=10, le=100)
+    department: str = Field(min_length=2, max_length=80)
+    academic_year: int = Field(ge=1, le=7)
+
+
+class StudentUpdate(BaseModel):
+    student_name: str | None = Field(
+        default=None, min_length=2, max_length=80
+    )
+    age: int | None = Field(default=None, ge=10, le=100)
+    department: str | None = Field(
+        default=None, min_length=2, max_length=80
+    )
+    academic_year: int | None = Field(default=None, ge=1, le=7)
