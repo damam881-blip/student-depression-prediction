@@ -47,3 +47,16 @@ def test_validation_rejects_invalid_gender():
     payload = {**VALID_PAYLOAD, "gender": "Unknown"}
     response = client.post("/predict", json=payload)
     assert response.status_code == 422
+
+
+def test_prediction_rejects_out_of_range_age():
+    payload = {**VALID_PAYLOAD, "age": 150}
+    response = client.post("/predict", json=payload)
+    assert response.status_code == 422
+
+
+def test_prediction_rejects_unknown_fields():
+    payload = {**VALID_PAYLOAD, "unexpected_field": "not allowed"}
+    response = client.post("/predict", json=payload)
+    assert response.status_code == 422
+
